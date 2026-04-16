@@ -13,9 +13,20 @@
   .macro init;                                                          \
   .endm
 
+#define RVTEST_RV64UL                                                   \
+  .macro init;                                                          \
+  RVTEST_ACE_ENABLE;                                                   \
+  .endm
+
 #define RVTEST_RV64UF                                                   \
   .macro init;                                                          \
   RVTEST_FP_ENABLE;                                                     \
+  .endm
+
+#define RVTEST_RV64UFL                                                  \
+  .macro init;                                                          \
+  RVTEST_FP_ENABLE;                                                     \
+  RVTEST_ACE_ENABLE;                                                   \
   .endm
 
 #define RVTEST_RV64UV                                                   \
@@ -23,13 +34,30 @@
   RVTEST_VECTOR_ENABLE;                                                 \
   .endm
 
+#define RVTEST_RV64UVL                                                  \
+  .macro init;                                                          \
+  RVTEST_VECTOR_ENABLE;                                                 \
+  RVTEST_ACE_ENABLE;                                                   \
+  .endm
+
 #define RVTEST_RV64UVX                                                  \
   .macro init;                                                          \
   RVTEST_ZVE32X_ENABLE;                                                 \
   .endm
 
+#define RVTEST_RV64UVXL                                                 \
+  .macro init;                                                          \
+  RVTEST_ZVE32X_ENABLE;                                                 \
+  RVTEST_ACE_ENABLE;                                                   \
+  .endm
+
 #define RVTEST_RV32U                                                    \
   .macro init;                                                          \
+  .endm
+
+#define RVTEST_RV32UL                                                   \
+  .macro init;                                                          \
+  RVTEST_ACE_ENABLE;                                                   \
   .endm
 
 #define RVTEST_RV32UF                                                   \
@@ -37,14 +65,32 @@
   RVTEST_FP_ENABLE;                                                     \
   .endm
 
+#define RVTEST_RV32UFL                                                  \
+  .macro init;                                                          \
+  RVTEST_FP_ENABLE;                                                     \
+  RVTEST_ACE_ENABLE;                                                   \
+  .endm
+
 #define RVTEST_RV32UV                                                   \
   .macro init;                                                          \
   RVTEST_VECTOR_ENABLE;                                                 \
   .endm
 
+#define RVTEST_RV32UVL                                                  \
+  .macro init;                                                          \
+  RVTEST_VECTOR_ENABLE;                                                 \
+  RVTEST_ACE_ENABLE;                                                   \
+  .endm
+
 #define RVTEST_RV32UVX                                                  \
   .macro init;                                                          \
   RVTEST_ZVE32X_ENABLE;                                                 \
+  .endm
+
+#define RVTEST_RV32UVXL                                                 \
+  .macro init;                                                          \
+  RVTEST_ZVE32X_ENABLE;                                                 \
+  RVTEST_ACE_ENABLE;                                                   \
   .endm
 
 #define RVTEST_RV64M                                                    \
@@ -154,6 +200,10 @@
   li a0, MSTATUS_FS & (MSTATUS_FS >> 1);                                \
   csrs mstatus, a0;                                                     \
   csrwi fcsr, 0
+
+#define RVTEST_ACE_ENABLE                                               \
+  li a0, MSTATUS_ACES & (MSTATUS_ACES >> 1);                            \
+  csrs mstatus, a0
 
 #define RVTEST_VECTOR_ENABLE                                            \
   li a0, (MSTATUS_VS & (MSTATUS_VS >> 1)) |                             \
